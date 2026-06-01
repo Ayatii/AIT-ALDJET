@@ -1,0 +1,20 @@
+=== LOCAL DATA ===
+Student: 7 سيدعلي
+  id:10 | s:الفاتحة | ts:- | h:الحزب 1 | done:true | t:memorization
+  id:11 | s:الإسراء | ts:الفرقان | h:الحزب 29 | done:false | t:memorization
+  id:15 | s:الرعد | ts:- | h:الحزب 26 | done:false | t:memorization
+  id:16 | s:المجادلة | ts:- | h:- | done:true | t:memorization
+  id:57 | s:محمد | ts:محمد | h:الحزب 53 | done:false | t:memorization
+
+=== SURAH INDEX MATCHING ===
+  "الفاتحة" => idx:0  |  "-" => idx:-1
+  "الإسراء" => idx:16  |  "الفرقان" => idx:24
+    Covers surahs: الإسراء, الكهف, مريم, طه, الأنبياء, الحج, المؤمنون, النور, الفرقان
+  "الرعد" => idx:12  |  "-" => idx:-1
+  "المجادلة" => idx:57  |  "-" => idx:-1
+  "محمد" => idx:46  |  "محمد" => idx:46
+    Covers surahs: محمد
+
+=== SUPABASE DATA ===
+Error: {"message":"Invalid API key","hint":"Double check your Supabase `anon` or `service_role` API key."}
+Mem error: {"message":"Invalid API key","hint":"Double check your Supabase `anon` or `service_role` API key."}

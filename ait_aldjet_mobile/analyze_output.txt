@@ -1,0 +1,25 @@
+Analyzing ait_aldjet_mobile...                                  
+
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\auth\login_screen.dart:75:64 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\cheikh\add_memorization_entry_screen.dart:191:51 - deprecated_member_use
+   info - Don't invoke 'print' in production code - lib\screens\parent\parent_dashboard.dart:31:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\screens\parent\parent_dashboard.dart:37:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\screens\parent\parent_dashboard.dart:42:11 - avoid_print
+   info - Don't invoke 'print' in production code - lib\screens\parent\parent_dashboard.dart:47:7 - avoid_print
+   info - Don't invoke 'print' in production code - lib\screens\parent\parent_dashboard.dart:184:7 - avoid_print
+   info - Don't use 'BuildContext's across async gaps, guarded by an unrelated 'mounted' check - lib\screens\parent\parent_dashboard.dart:217:61 - use_build_context_synchronously
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:272:60 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:278:71 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:312:39 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:342:51 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:348:52 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:443:74 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:483:64 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:485:88 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:486:61 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:534:42 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:561:63 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:659:46 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:704:87 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\screens\parent\student_history_screen.dart:759:51 - deprecated_member_use
+

@@ -1,0 +1,18 @@
+{
+  "id": 2,
+  "uid": "AG-0001",
+  "parent_id": null,
+  "first_name": "طاهر",
+  "last_name": "عياطي",
+  "birth_date": "1990-01-01",
+  "phone": "0657684243",
+  "address": null,
+  "guardian": null,
+  "photo": "C:\\Users\\Eskander\\AppData\\Roaming\\quran-school-manager\\students\\2\\profile\\9272577c3c9891370ca8141bc5de805c.png",
+  "enrolled_at": "2026-01-22T00:00:00+00:00",
+  "total_points": 49,
+  "created_at": "2026-01-22T03:01:17.682+00:00",
+  "updated_at": "2026-03-03T00:09:49.369+00:00",
+  "parent_email": null,
+  "link_code": "SP8D5R"
+}

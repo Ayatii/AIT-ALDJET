@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Teacher Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecb6",
+                        "background-light": "#f6f8f8",
+                        "background-dark": "#10221d",
+                        "accent-gold": "#d4af37"
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen antialiased">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto bg-white dark:bg-background-dark shadow-xl overflow-hidden">
+<!-- Header -->
+<div class="bg-gradient-to-r from-emerald-500 to-teal-400 p-6 pb-8 rounded-b-3xl shadow-md text-white">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-full overflow-hidden border-2 border-white/30 shadow-sm">
+<img alt="Teacher Avatar" class="w-full h-full object-cover" data-alt="Portrait of a smiling teacher" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwsSPJNYHmo3RiQuI1Zy0P8dO9mMVG_DrhXelqPQUKRN77xme8pv4lZoqgchsUGraaYNB0N5R1CcRW_jMmwss37CA5n39Ishyg3i4M5usL88_54mDXjgIq0oPpMY6yzcpI0cutxa8TyTSSuEwsn9IsznRtnWlUEVT4-AStXPRAqUG5QaLYsbym7XHx9mObQ_PQdE8AAB7-HwbR5V9Gm0nfxC5voW3Av8OmGPTsK6RfD4iO1xIyCoVBjHlfF8AtW5HbJXjALs1-rA"/>
+</div>
+<div>
+<p class="text-white/80 text-sm font-medium">مرحباً أستاذ</p>
+<h2 class="text-white text-xl font-bold leading-tight">عبد الله أحمد</h2>
+</div>
+</div>
+<button class="relative p-2 rounded-full bg-white/20 hover:bg-white/30 transition-colors backdrop-blur-sm">
+<span class="material-symbols-outlined text-white">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-emerald-500"></span>
+</button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="px-5 -mt-6">
+<div class="grid grid-cols-2 gap-4">
+<!-- Stat Card 1 -->
+<div class="bg-white dark:bg-slate-800 p-4 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none border border-slate-100 dark:border-slate-700 flex flex-col gap-3 backdrop-blur-md">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<div class="p-2 bg-primary/10 rounded-xl text-primary">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+<p class="text-sm font-medium">طلابي</p>
+</div>
+<p class="text-3xl font-bold text-slate-800 dark:text-slate-100">42</p>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-white dark:bg-slate-800 p-4 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none border border-slate-100 dark:border-slate-700 flex flex-col gap-3 backdrop-blur-md">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<div class="p-2 bg-accent-gold/10 rounded-xl text-accent-gold">
+<span class="material-symbols-outlined text-[20px]">class</span>
+</div>
+<p class="text-sm font-medium">أفواجي</p>
+</div>
+<p class="text-3xl font-bold text-slate-800 dark:text-slate-100">5</p>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-white dark:bg-slate-800 p-4 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none border border-slate-100 dark:border-slate-700 flex flex-col gap-3 backdrop-blur-md">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<div class="p-2 bg-blue-500/10 rounded-xl text-blue-500">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<p class="text-sm font-medium">تسميع اليوم</p>
+</div>
+<p class="text-3xl font-bold text-slate-800 dark:text-slate-100">18</p>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-white dark:bg-slate-800 p-4 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-none border border-slate-100 dark:border-slate-700 flex flex-col gap-3 backdrop-blur-md">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+<div class="p-2 bg-emerald-500/10 rounded-xl text-emerald-500">
+<span class="material-symbols-outlined text-[20px]">how_to_reg</span>
+</div>
+<p class="text-sm font-medium">الحضور</p>
+</div>
+<p class="text-3xl font-bold text-slate-800 dark:text-slate-100">95%</p>
+</div>
+</div>
+</div>
+<!-- Groups Section -->
+<div class="mt-8 px-5 pb-24">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">أفواجي الحالية</h3>
+<button class="text-primary text-sm font-semibold hover:text-primary/80">عرض الكل</button>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 snap-x hide-scrollbar" style="scrollbar-width: none; -ms-overflow-style: none;">
+<!-- Group Card 1 -->
+<div class="min-w-[240px] snap-center bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col">
+<div class="flex items-start justify-between mb-4">
+<div class="bg-emerald-50 dark:bg-emerald-900/30 p-3 rounded-2xl">
+<span class="material-symbols-outlined text-emerald-500">wb_twilight</span>
+</div>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2.5 py-1 rounded-full">نشط</span>
+</div>
+<h4 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">حلقة الفجر</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-4">جزء عم - المراجعة</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-100 dark:border-slate-700">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span class="text-sm font-medium">12 طالب</span>
+</div>
+<div class="flex -space-x-2 -space-x-reverse">
+<img alt="Student" class="w-7 h-7 rounded-full border-2 border-white dark:border-slate-800" data-alt="Student avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCiZNZW4F_uOwmlsg0APhfRwf7JfjD654zyAd413nQKWN4VYdz9poyX0vV7sYcM5eBuTEMiyIOJVKR9LGRG1vQV7WjnXMT0r6mr1pYvVALJQNfe6VshkJdqduNMJo3d9FPXbk8Vok4UPZMVJQdQmd0pTP6fkQ71e6Uhr15Vb1O4Gx7U3FC0dteBd6nAvSz5KoP0AKsKw8wIFdJ7hQK0U-TfjxRUEGyhviExjkJSWJDzP6U9tXeqkvqn9kfZ0CjkoBY2PBtAwGBlcQ"/>
+<img alt="Student" class="w-7 h-7 rounded-full border-2 border-white dark:border-slate-800" data-alt="Student avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjm3sgmO9DXn7cJX1YCru1iy6KZYuu01SooeUhfWegsIkMbCx9ygdwQxKzkS1HH8BWWm-BpQj0CQ0aUsvY-_SN6E5jlodS8aqn6OGWgSslvb7LOCfq6yp92VrxLBvgcVHB8FXDZ-0o2cMxKPHC-IFcHOh75_ZjLJMQUhtB7nBHog-6GzFBFASNDmqo05y5KmQkiODtTa0a4JCbCqSh_Dud2s9ei5KxiAqSoW1t1VmDQ7sSn0ml5rkjDVPH25rE8PCJrOjcWuN7kA"/>
+<div class="w-7 h-7 rounded-full border-2 border-white dark:border-slate-800 bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-600 dark:text-slate-300">+10</div>
+</div>
+</div>
+</div>
+<!-- Group Card 2 -->
+<div class="min-w-[240px] snap-center bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col">
+<div class="flex items-start justify-between mb-4">
+<div class="bg-amber-50 dark:bg-amber-900/30 p-3 rounded-2xl">
+<span class="material-symbols-outlined text-amber-500">lightbulb</span>
+</div>
+<span class="bg-primary/10 text-primary text-xs font-bold px-2.5 py-1 rounded-full">نشط</span>
+</div>
+<h4 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">حلقة النور</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 mb-4">جزء تبارك - التلاوة</p>
+<div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-100 dark:border-slate-700">
+<div class="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span class="text-sm font-medium">15 طالب</span>
+</div>
+<div class="flex -space-x-2 -space-x-reverse">
+<img alt="Student" class="w-7 h-7 rounded-full border-2 border-white dark:border-slate-800" data-alt="Student avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkObTf4Gp32AxhziR6alqZ-kBH7F05GRYcvW1z9QuUrZMxNekHDUheStzaQUKhWwxlni-F-XSn1spkGP726B9Fp6XyRr9L6Lwu0_gbmVjPyQ2zkA5woVrCGNDo6OQTLY74WtYUEFhpynFOzLzRANjPAT3UWq-RCZxt4ctsB8HkRl8h6ouStEJifE93xtweqmcxz67XWiGZiyCkq4Suc9IAEN6hWag8oZgUAFZqxO44Fqpp0kA89qWc0xyj6EWtWoptwOASo8nGFA"/>
+<img alt="Student" class="w-7 h-7 rounded-full border-2 border-white dark:border-slate-800" data-alt="Student avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpqB67SkuOaPL46gOX5cCd5d1p5Ka1Zpy3E6gFOVOnufmSEdiiUqjL15NVrKSib-Z6Ye2tvGEq-AzR9eK9fomwmwK823K10y3IBFDqE04tx6eJj09cC-GwtLSQZeQxXU7XT0Q3Cu14kkXEKQ-rOS84IKIOMZLDiiEMOl5Epf3huh6FsqLSfVlAeHXtDfHRwYAXwVOBgiQummGmpC9x4AABgmo9_g58DKP20xSvh15vzXaKgYsMj4jThDLYtmQHGH7oM2p8YcPytg"/>
+<div class="w-7 h-7 rounded-full border-2 border-white dark:border-slate-800 bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-[10px] font-bold text-slate-600 dark:text-slate-300">+13</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation -->
+<div class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg border-t border-slate-100 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">الرئيسية</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px] font-medium">التسميع</span>
+</button>
+<button class="flex flex-col items-center justify-center -mt-6 size-12 rounded-full bg-primary text-slate-900 shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-[10px] font-medium">الرسائل</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">حسابي</span>
+</button>
+</div>
+</div>
+</body></html>

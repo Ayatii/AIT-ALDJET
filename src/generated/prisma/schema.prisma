@@ -1,0 +1,166 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./quran_school.db"
+}
+
+model Student {
+  id         Int       @id @default(autoincrement())
+  uid        String?   @unique // Human-readable unique ID
+  firstName  String
+  lastName   String
+  birthDate  DateTime?
+  phone      String?
+  address    String?
+  guardian   String?
+  photo      String? // Base64 or path to profile photo
+  enrolledAt DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  groups StudentGroup[]
+
+  attendances       Attendance[]
+  memorization      Memorization[]
+  certificates      Certificate[]
+  memorizationPlans MemorizationPlan[]
+  documents         StudentDocument[]
+}
+
+model StudentDocument {
+  id        Int      @id @default(autoincrement())
+  title     String
+  filePath  String
+  fileType  String // image | pdf
+  studentId Int
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Teacher {
+  id        Int      @id @default(autoincrement())
+  name      String
+  phone     String?
+  specialty String?
+  createdAt DateTime @default(now())
+  groups    Group[]
+}
+
+model Group {
+  id        Int            @id @default(autoincrement())
+  name      String
+  subject   String?
+  schedule  String?
+  teacherId Int?
+  teacher   Teacher?       @relation(fields: [teacherId], references: [id])
+  students  StudentGroup[]
+  createdAt DateTime       @default(now())
+}
+
+model StudentGroup {
+  id         Int      @id @default(autoincrement())
+  studentId  Int
+  groupId    Int
+  enrolledAt DateTime @default(now())
+
+  student Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  group   Group   @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, groupId])
+}
+
+model Attendance {
+  id        Int      @id @default(autoincrement())
+  date      DateTime
+  status    String // present | absent
+  reason    String?
+  studentId Int
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model Memorization {
+  id          Int       @id @default(autoincrement())
+  date        DateTime  @default(now())
+  surah       String
+  toSurah     String?
+  fromAyah    Int?
+  toAyah      Int?
+  hizb        String?
+  toHizb      String?
+  pages       Int?
+  isCompleted Boolean   @default(false)
+  startDate   DateTime?
+  endDate     DateTime?
+  evaluation  String? // excellent | good | acceptable | weak
+  notes       String?
+  studentId   Int
+  student     Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+}
+
+model Certificate {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String?
+  issuedAt        DateTime @default(now())
+  hizbNumber      Int?
+  isFullQuran     Boolean  @default(false)
+  showDescription Boolean  @default(true)
+  showHizb        Boolean  @default(true)
+  showType        Boolean  @default(true)
+  studentId       Int
+  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model LibraryItem {
+  id        Int      @id @default(autoincrement())
+  title     String
+  type      String // pdf | audio | video
+  category  String
+  filePath  String
+  createdAt DateTime @default(now())
+}
+
+model SchoolSettings {
+  id               Int      @id @default(autoincrement())
+  schoolName       String   @default("المدرسة القرآنية")
+  schoolAddress    String?
+  schoolPhone      String?
+  schoolLogo       String? // Base64 encoded logo
+  evaluationSystem String   @default("standard")
+  certificateRules String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model MemorizationPlan {
+  id             Int      @id @default(autoincrement())
+  title          String
+  description    String?
+  targetSurah    String?
+  targetToSurah  String?
+  targetFromAyah Int?
+  targetToAyah   Int?
+  targetHizb     String?
+  targetToHizb   String?
+  targetPages    Int?
+  startDate      DateTime
+  deadline       DateTime
+  status         String   @default("pending") // pending | in_progress | completed | overdue
+  progress       Int      @default(0) // percentage 0-100
+  notes          String?
+  studentId      Int
+  student        Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

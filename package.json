@@ -1,0 +1,89 @@
+{
+  "name": "quran-school-manager",
+  "version": "1.2.1",
+  "description": "تطبيق إدارة المدرسة القرآنية",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "npm run build:electron && concurrently \"npm run dev:vite\" \"npm run dev:electron:watch\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron:watch": "tsc -p tsconfig.electron.json --watch",
+    "dev:electron": "wait-on tcp:5173 && electron .",
+    "build": "tsc && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json && xcopy /E /I /Y src\\main\\generated\\prisma dist\\main\\generated\\prisma",
+    "package": "npm run build && npm run build:electron && electron-builder",
+    "prisma:generate": "prisma generate && xcopy /E /I /Y src\\main\\generated\\prisma dist\\main\\generated\\prisma",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@fontsource/aref-ruqaa": "^5.2.8",
+    "@fontsource/cairo": "^5.2.7",
+    "@prisma/client": "^5.22.0",
+    "@supabase/supabase-js": "^2.98.0",
+    "adhan": "^4.4.3",
+    "date-fns": "^3.3.1",
+    "jspdf": "^2.5.1",
+    "jspdf-autotable": "^3.8.1",
+    "lucide-react": "^0.344.0",
+    "pdfjs-dist": "^5.4.296",
+    "qrcode.react": "^4.2.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-pdf": "^10.3.0",
+    "react-router-dom": "^6.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.1",
+    "prisma": "^5.22.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.1.0",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.quranschool.manager",
+    "productName": "المدرسة الطاهرية",
+    "icon": "public/logo.png",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "prisma/",
+        "to": "prisma",
+        "filter": [
+          "*.db"
+        ]
+      }
+    ],
+    "asarUnpack": [
+      "dist/main/generated/prisma/query_engine-windows.dll.node"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "public/logo.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "المدرسة الطاهرية"
+    },
+    "linux": {
+      "target": "AppImage"
+    },
+    "mac": {
+      "target": "dmg"
+    }
+  }
+}

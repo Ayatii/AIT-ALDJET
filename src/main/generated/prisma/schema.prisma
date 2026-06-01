@@ -1,0 +1,288 @@
+generator client {
+  provider      = "prisma-client-js"
+  output        = "../src/main/generated/prisma"
+  binaryTargets = ["native", "windows"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./quran_school.db"
+}
+
+model Student {
+  id                Int                @id @default(autoincrement())
+  uid               String?            @unique
+  firstName         String
+  lastName          String
+  birthDate         DateTime?
+  phone             String?
+  address           String?
+  guardian          String?
+  photo             String?
+  parentEmail       String?
+  parentUid         String?
+  linkCode          String?            @unique
+  enrolledAt        DateTime           @default(now())
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+  attendances       Attendance[]
+  certificates      Certificate[]
+  memorization      Memorization[]
+  memorizationPlans MemorizationPlan[]
+  documents         StudentDocument[]
+  groups            StudentGroup[]
+  reviewSessions    ReviewSession[]
+  dailyGoals        DailyGoal[]
+  achievements      Achievement[]
+  recitationLogs    RecitationLog[]
+  ijazahs           Ijazah[]
+  totalPoints       Int                @default(0)
+}
+
+model StudentDocument {
+  id        Int      @id @default(autoincrement())
+  title     String
+  filePath  String
+  fileType  String
+  studentId Int
+  createdAt DateTime @default(now())
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model Teacher {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String?  @unique
+  phone     String?
+  specialty String?
+  createdAt DateTime @default(now())
+  groups    Group[]
+  ijazahs   Ijazah[]
+}
+
+model Group {
+  id        Int            @id @default(autoincrement())
+  name      String
+  subject   String?
+  schedule  String?
+  teacherId Int?
+  createdAt DateTime       @default(now())
+  teacher   Teacher?       @relation(fields: [teacherId], references: [id])
+  students  StudentGroup[]
+}
+
+model StudentGroup {
+  id         Int      @id @default(autoincrement())
+  studentId  Int
+  groupId    Int
+  enrolledAt DateTime @default(now())
+  group      Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  student    Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, groupId])
+}
+
+model Attendance {
+  id        Int      @id @default(autoincrement())
+  date      DateTime
+  status    String
+  reason    String?
+  studentId Int
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model Memorization {
+  id          Int       @id @default(autoincrement())
+  date        DateTime  @default(now())
+  surah       String
+  toSurah     String?
+  fromAyah    Int?
+  toAyah      Int?
+  hizb        String?
+  toHizb      String?
+  pages       Int?
+  isCompleted Boolean   @default(false)
+  startDate   DateTime?
+  endDate     DateTime?
+  evaluation  String?
+  notes       String?
+  type        String?   @default("memorization")
+  studentId   Int
+  createdAt   DateTime  @default(now())
+  student     Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  ijazahId    Int?
+  ijazah      Ijazah?   @relation(fields: [ijazahId], references: [id], onDelete: SetNull)
+}
+
+model Certificate {
+  id              Int      @id @default(autoincrement())
+  title           String
+  description     String?
+  issuedAt        DateTime @default(now())
+  hizbNumber      Int?
+  isFullQuran     Boolean  @default(false)
+  showDescription Boolean  @default(true)
+  showHizb        Boolean  @default(true)
+  showType        Boolean  @default(true)
+  studentId       Int
+  student         Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model LibraryItem {
+  id        Int      @id @default(autoincrement())
+  title     String
+  type      String
+  category  String
+  filePath  String
+  createdAt DateTime @default(now())
+}
+
+model SchoolSettings {
+  id               Int      @id @default(autoincrement())
+  schoolName       String   @default("المدرسة القرآنية")
+  schoolAddress    String?
+  schoolPhone      String?
+  evaluationSystem String   @default("standard")
+  certificateRules String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  schoolLogo       String?
+  appPassword      String?
+}
+
+model Category {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  createdAt DateTime @default(now())
+}
+
+model MemorizationPlan {
+  id             Int      @id @default(autoincrement())
+  title          String
+  description    String?
+  targetSurah    String?
+  targetFromAyah Int?
+  targetToAyah   Int?
+  targetHizb     String?
+  targetPages    Int?
+  startDate      DateTime
+  deadline       DateTime
+  status         String   @default("pending")
+  progress       Int      @default(0)
+  notes          String?
+  studentId      Int
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  targetToHizb   String?
+  targetToSurah  String?
+  student        Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+model CalendarEvent {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String?
+  startDate   DateTime
+  endDate     DateTime?
+  type        String    @default("event") // event, holiday, exam, task
+  color       String?
+  isImportant Boolean   @default(false)
+  isCompleted Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// ==================== نظام حفظ القرآن المتقدم ====================
+
+// جلسات المراجعة - Review Sessions
+model ReviewSession {
+  id           Int      @id @default(autoincrement())
+  date         DateTime @default(now())
+  scheduledFor DateTime
+  surah        String
+  toSurah      String?
+  fromAyah     Int?
+  toAyah       Int?
+  hizb         String?
+  toHizb       String?
+  quality      Int? // تقييم جودة المراجعة 1-5
+  notes        String?
+  isCompleted  Boolean  @default(false)
+  studentId    Int
+  createdAt    DateTime @default(now())
+  student      Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+// الأهداف اليومية - Daily Goals
+model DailyGoal {
+  id             Int      @id @default(autoincrement())
+  date           DateTime
+  targetType     String   @default("pages") // pages, ayahs, minutes
+  targetAmount   Int
+  achievedAmount Int      @default(0)
+  isCompleted    Boolean  @default(false)
+  studentId      Int
+  createdAt      DateTime @default(now())
+  student        Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, date])
+}
+
+// الإنجازات والشارات - Achievements
+model Achievement {
+  id          Int      @id @default(autoincrement())
+  type        String // first_hizb, half_quran, full_quran, streak_7, streak_30, perfect_review
+  title       String
+  description String?
+  icon        String?
+  points      Int      @default(0)
+  earnedAt    DateTime @default(now())
+  studentId   Int
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+}
+
+// سجل التلاوة - Recitation Log
+model RecitationLog {
+  id         Int               @id @default(autoincrement())
+  date       DateTime          @default(now())
+  duration   Int // المدة بالدقائق
+  surah      String
+  toSurah    String?
+  fromAyah   Int?
+  toAyah     Int?
+  evaluation String? // excellent, good, average, weak
+  notes      String?
+  studentId  Int
+  createdAt  DateTime          @default(now())
+  student    Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  errors     RecitationError[]
+}
+
+// أخطاء التلاوة - Recitation Errors
+model RecitationError {
+  id           Int           @id @default(autoincrement())
+  surah        String
+  ayah         Int
+  errorType    String // tajweed, memorization, pronunciation
+  description  String?
+  isResolved   Boolean       @default(false)
+  recitationId Int
+  createdAt    DateTime      @default(now())
+  recitation   RecitationLog @relation(fields: [recitationId], references: [id], onDelete: Cascade)
+}
+
+model Ijazah {
+  id            Int            @id @default(autoincrement())
+  title         String
+  studentId     Int
+  teacherId     Int?
+  surah         String?
+  riwaya        String?        @default("حفص عن عاصم")
+  type          String? // نظر، غيب، إتقان
+  issuedAt      DateTime       @default(now())
+  notes         String?
+  createdAt     DateTime       @default(now())
+  student       Student        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  teacher       Teacher?       @relation(fields: [teacherId], references: [id])
+  memorizations Memorization[]
+}
